@@ -14,7 +14,12 @@ jobs:
       # 1. Клонируем код
       - name: Checkout repository
         uses: actions/checkout@v4
-
+      # 1.5. Устанавливаем Java 17 (обязательно для Android-сборки)
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
       # 2. Устанавливаем Flutter
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
